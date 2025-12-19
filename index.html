@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora Cloud Pro</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #e2df2c, #2a5298);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .calculator {
+        background: #1f2933;
+        padding: 20px;
+        border-radius: 15px;
+        width: 300px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    .display {
+        background: #111827;
+        color: #00ffcc;
+        font-size: 2em;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: right;
+        margin-bottom: 15px;
+        overflow-x: auto;
+    }
+
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+
+    button {
+        padding: 15px;
+        font-size: 1.1em;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: #374151;
+        color: white;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background: #4b5563;
+    }
+
+    .operator {
+        background: #2563eb;
+    }
+
+    .operator:hover {
+        background: #1d4ed8;
+    }
+
+    .equal {
+        background: #10b981;
+        grid-column: span 2;
+    }
+
+    .equal:hover {
+        background: #059669;
+    }
+
+    .clear {
+        background: #ef4444;
+        grid-column: span 2;
+    }
+
+    .clear:hover {
+        background: #dc2626;
+    }
+</style>
+</head>
+<body>
+<div class="calculator">
+    <div class="display" id="display">0</div>
+
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button onclick="deleteLast()">⌫</button>
+
+        <button class="operator" onclick="addOperator('/')">÷</button>
+
+        <button onclick="addNumber('7')">7</button>
+        <button onclick="addNumber('8')">8</button>
+        <button onclick="addNumber('9')">9</button>
+        <button class="operator" onclick="addOperator('*')">×</button>
+
+        <button onclick="addNumber('4')">4</button>
+        <button onclick="addNumber('5')">5</button>
+        <button onclick="addNumber('6')">6</button>
+        <button class="operator" onclick="addOperator('-')">−</button>
+
+        <button onclick="addNumber('1')">1</button>
+        <button onclick="addNumber('2')">2</button>
+        <button onclick="addNumber('3')">3</button>
+        <button class="operator" onclick="addOperator('+')">+</button>
+
+        <button onclick="addNumber('0')">0</button>
+        <button onclick="addNumber('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+
+function addNumber(num) {
+    if (display.innerText === "0") {
+        display.innerText = num;
+    } else {
+        display.innerText += num;
+    }
+}
+
+function addOperator(op) {
+    let lastChar = display.innerText.slice(-1);
+    if ("+-*/".includes(lastChar)) return;
+    display.innerText += op;
+}
+
+function clearDisplay() {
+    display.innerText = "0";
+}
+
+function deleteLast() {
+    if (display.innerText.length === 1) {
+        display.innerText = "0";
+    } else {
+        display.innerText = display.innerText.slice(0, -1);
+    }
+}
+
+function calculate() {
+    try {
+        display.innerText = eval(display.innerText);
+    } catch {
+        display.innerText = "Error";
+    }
+}
+</script>
+
+</body>
+</html>
